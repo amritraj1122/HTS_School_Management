@@ -24,12 +24,17 @@ const app = express();
 connectDB();
 createAdmin();
 
+const allowedOrigins = [
+  "https://hts-school-management.pages.dev",
+];
+
 app.use(
   cors({
-    origin: "https://hts-school-frontend.onrender.com",
+    origin: allowedOrigins,
     credentials: true,
   })
 );
+
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
